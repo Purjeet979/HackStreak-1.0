@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Flow - Advanced Generative Music</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body data-color-scheme="dark" data-mood="Calm">
+    <!-- Loading Animation -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-animation">
+            <div class="loading-circle"></div>
+            <p>Initializing Audio Engine...</p>
+        </div>
+    </div>
+
+    <!-- Mood-Based Background Layers -->
+    <div class="mood-background" id="moodBackground">
+        <div class="background-layer calm-bg active" id="calmBg">
+            <div class="wave-animation wave-1"></div>
+            <div class="wave-animation wave-2"></div>
+            <div class="wave-animation wave-3"></div>
+            <div class="floating-particles calm-particles"></div>
+        </div>
+        
+        <div class="background-layer energetic-bg" id="energeticBg">
+            <div class="energy-pulse pulse-1"></div>
+            <div class="energy-pulse pulse-2"></div>
+            <div class="energy-pulse pulse-3"></div>
+            <div class="floating-particles energetic-particles"></div>
+        </div>
+        
+        <div class="background-layer ambient-bg" id="ambientBg">
+            <div class="cosmic-orb orb-1"></div>
+            <div class="cosmic-orb orb-2"></div>
+            <div class="cosmic-orb orb-3"></div>
+            <div class="floating-particles ambient-particles"></div>
+        </div>
+        
+        <div class="background-layer nature-bg" id="natureBg">
+            <div class="nature-pattern pattern-1"></div>
+            <div class="nature-pattern pattern-2"></div>
+            <div class="nature-pattern pattern-3"></div>
+            <div class="floating-particles nature-particles"></div>
+        </div>
+    </div>
+
+    <!-- Particle System -->
+    <div class="particle-system" id="particleSystem"></div>
+
+    <div class="app-container">
+        <!-- Enhanced Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="title-text">Focus Flow</span>
+                    <span class="title-subtitle">Advanced Generative Music</span>
+                </h1>
+                <div class="session-info-header">
+                    <div class="session-status-pill" id="sessionStatus">
+                        <div class="status-dot"></div>
+                        <span>Ready</span>
+                    </div>
+                    <div class="session-timer">
+                        <div class="timer-display" id="sessionTime">30:00</div>
+                        <div class="timer-progress-ring" id="timerRing">
+                            <svg class="progress-ring" width="60" height="60">
+                                <circle class="progress-ring-circle" cx="30" cy="30" r="26" stroke-width="4" fill="transparent"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Enhanced Player Section -->
+            <section class="player-section">
+                <div class="player-container">
+                    <div class="visualizer-container">
+                        <canvas id="visualizer" class="visualizer-canvas"></canvas>
+                        <div class="visualizer-modes">
+                            <button class="viz-mode-btn active" data-mode="circular" title="Circular Waves">◯</button>
+                            <button class="viz-mode-btn" data-mode="bars" title="Frequency Bars">▆</button>
+                            <button class="viz-mode-btn" data-mode="particles" title="Particles">✦</button>
+                            <button class="viz-mode-btn" data-mode="waveform" title="Waveform">〜</button>
+                        </div>
+                        <div class="breathing-circle" id="breathingCircle"></div>
+                    </div>
+                    
+                    <div class="player-controls">
+                        <button class="control-btn-modern shuffle-btn" id="shuffleBtn" title="Shuffle">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/>
+                            </svg>
+                        </button>
+                        
+                        <button class="play-btn-modern" id="playBtn" title="Play/Pause">
+                            <div class="btn-glow"></div>
+                            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                            </svg>
+                        </button>
+                        
+                        <button class="control-btn-modern stop-btn" id="stopBtn" title="Stop">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 6h12v12H6z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Enhanced Volume Control -->
+                    <div class="volume-control-modern">
+                        <button class="volume-btn" id="muteBtn" title="Mute/Unmute">
+                            <svg class="volume-icon-high" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm7-.17v6.34L7.83 13H5v-2h2.83L10 8.83zM16.5 12A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77 0-4.28-2.99-7.86-7-8.77z"/>
+                            </svg>
+                            <svg class="volume-icon-muted hidden" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3.63 3.63a.996.996 0 0 0 0 1.41L7.29 8.7 7 9H4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h3l3.29 3.29c.63.63 1.71.18 1.71-.71v-4.17l4.18 4.18c-.49.37-1.02.68-1.6.91-.36.15-.58.53-.58.92 0 .72.73 1.18 1.39.91.8-.33 1.55-.77 2.22-1.31l4.18 4.18a.996.996 0 1 0 1.41-1.41L5.05 3.63c-.39-.39-1.02-.39-1.42 0zM19 12c0 .82-.15 1.61-.41 2.34l1.53 1.53c.56-1.17.88-2.48.88-3.87 0-3.83-2.4-7.11-5.78-8.4-.59-.23-1.22.23-1.22.86v.19c0 .38.25.71.61.85C17.18 6.54 19 9.06 19 12zm-8.71-6.29l-.17.17L12 7.76V6.41c0-.89-1.08-1.33-1.71-.7zM16.5 12A4.5 4.5 0 0 0 14 7.97v1.79l2.48 2.48c.01-.08.02-.16.02-.24z"/>
+                            </svg>
+                        </button>
+                        <div class="volume-slider-container">
+                            <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.05" value="0.7">
+                            <div class="volume-level-bars" id="volumeBars">
+                                <div class="volume-bar"></div>
+                                <div class="volume-bar"></div>
+                                <div class="volume-bar"></div>
+                                <div class="volume-bar"></div>
+                                <div class="volume-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enhanced Mood Selection -->
+            <section class="mood-section">
+                <h3 class="section-title">Choose Your Mood</h3>
+                <div class="mood-cards">
+                    <div class="mood-card active" data-mood="Calm">
+                        <div class="mood-card-bg calm-preview"></div>
+                        <div class="mood-card-content">
+                            <div class="mood-icon">🌊</div>
+                            <h4>Calm</h4>
+                            <p>Gentle waves and soothing sounds</p>
+                            <div class="mood-preview-btn" data-mood="Calm">Preview</div>
+                        </div>
+                        <div class="mood-card-glow"></div>
+                    </div>
+                    
+                    <div class="mood-card" data-mood="Energetic">
+                        <div class="mood-card-bg energetic-preview"></div>
+                        <div class="mood-card-content">
+                            <div class="mood-icon">⚡</div>
+                            <h4>Energetic</h4>
+                            <p>Dynamic pulses and vibrant energy</p>
+                            <div class="mood-preview-btn" data-mood="Energetic">Preview</div>
+                        </div>
+                        <div class="mood-card-glow"></div>
+                    </div>
+                    
+                    <div class="mood-card" data-mood="Ambient">
+                        <div class="mood-card-bg ambient-preview"></div>
+                        <div class="mood-card-content">
+                            <div class="mood-icon">🌌</div>
+                            <h4>Ambient</h4>
+                            <p>Cosmic atmosphere and ethereal textures</p>
+                            <div class="mood-preview-btn" data-mood="Ambient">Preview</div>
+                        </div>
+                        <div class="mood-card-glow"></div>
+                    </div>
+                    
+                    <div class="mood-card" data-mood="Nature-inspired">
+                        <div class="mood-card-bg nature-preview"></div>
+                        <div class="mood-card-content">
+                            <div class="mood-icon">🌿</div>
+                            <h4>Nature</h4>
+                            <p>Organic patterns and natural harmony</p>
+                            <div class="mood-preview-btn" data-mood="Nature-inspired">Preview</div>
+                        </div>
+                        <div class="mood-card-glow"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enhanced Controls Panel -->
+            <section class="controls-section">
+                <div class="controls-grid">
+                    <!-- Tempo Control with Visual Metronome -->
+                    <div class="control-group-modern">
+                        <label class="control-label">
+                            <span>Tempo</span>
+                            <span class="tempo-display" id="tempoValue">80 BPM</span>
+                        </label>
+                        <div class="tempo-control">
+                            <input type="range" id="tempoSlider" class="modern-slider" min="40" max="140" value="80">
+                            <div class="tempo-visualizer" id="tempoVisualizer">
+                                <div class="metronome-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Selection -->
+                    <div class="control-group-modern">
+                        <label class="control-label">Musical Key</label>
+                        <div class="select-wrapper">
+                            <select id="keySelect" class="modern-select">
+                                <option value="C Major" selected>C Major</option>
+                                <option value="G Major">G Major</option>
+                                <option value="D Major">D Major</option>
+                                <option value="A Major">A Major</option>
+                                <option value="F Major">F Major</option>
+                                <option value="C Minor">C Minor</option>
+                                <option value="A Minor">A Minor</option>
+                                <option value="E Minor">E Minor</option>
+                                <option value="B Minor">B Minor</option>
+                                <option value="F# Minor">F# Minor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Complexity Control -->
+                    <div class="control-group-modern">
+                        <label class="control-label">Complexity</label>
+                        <div class="complexity-buttons">
+                            <button class="complexity-btn" data-complexity="Simple">Simple</button>
+                            <button class="complexity-btn active" data-complexity="Medium">Medium</button>
+                            <button class="complexity-btn" data-complexity="Complex">Complex</button>
+                        </div>
+                    </div>
+
+                    <!-- Session Length -->
+                    <div class="control-group-modern">
+                        <label class="control-label">Session Length</label>
+                        <div class="session-buttons">
+                            <button class="session-btn-modern" data-length="15">15m</button>
+                            <button class="session-btn-modern active" data-length="30">30m</button>
+                            <button class="session-btn-modern" data-length="45">45m</button>
+                            <button class="session-btn-modern" data-length="60">1h</button>
+                            <button class="session-btn-modern" data-length="90">1.5h</button>
+                            <button class="session-btn-modern" data-length="120">2h</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Options -->
+                <div class="advanced-options">
+                    <h4 class="options-title">Advanced Features</h4>
+                    <div class="options-grid">
+                        <label class="modern-checkbox">
+                            <input type="checkbox" id="binauralBeats">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-label">Binaural Beats (Focus Enhancement)</span>
+                        </label>
+                        
+                        <label class="modern-checkbox">
+                            <input type="checkbox" id="adaptiveEvolution">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-label">Adaptive Music Evolution</span>
+                        </label>
+                        
+                        <label class="modern-checkbox">
+                            <input type="checkbox" id="spatialAudio">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-label">3D Spatial Audio</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enhanced Session Monitor -->
+            <section class="session-monitor">
+                <div class="monitor-card">
+                    <h3 class="monitor-title">Active Session</h3>
+                    <div class="session-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">🎵</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Current Mood</span>
+                                <span class="stat-value" id="currentMood">Calm</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">🎹</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Musical Key</span>
+                                <span class="stat-value" id="currentKey">C Major</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">⚡</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Tempo</span>
+                                <span class="stat-value" id="currentTempo">80 BPM</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">🔊</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Audio Layers</span>
+                                <span class="stat-value" id="activeLayersCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="session-progress">
+                        <div class="progress-header">
+                            <span>Session Progress</span>
+                            <span class="progress-percentage" id="progressPercentage">0%</span>
+                        </div>
+                        <div class="progress-bar-modern">
+                            <div class="progress-fill-modern" id="progressFill"></div>
+                            <div class="progress-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Enhanced Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="preset-controls">
+                    <button class="btn-modern btn-modern--secondary" id="savePreset">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/>
+                        </svg>
+                        Save Current Settings
+                    </button>
+                    <button class="btn-modern btn-modern--outline" id="resetSettings">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                        </svg>
+                        Reset to Defaults
+                    </button>
+                </div>
+                
+                <div class="app-info">
+                    <p>Focus Flow v2.0 - Advanced Generative Music for Deep Work</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Tooltips -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <!-- Success Animation Modal -->
+    <div class="success-modal hidden" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✨</div>
+            <h3>Session Complete!</h3>
+            <p>Great work! Your focus session has finished.</p>
+            <button class="btn-modern btn-modern--primary" id="closeSuccessModal">Continue</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
